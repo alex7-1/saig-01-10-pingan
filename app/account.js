@@ -86,14 +86,14 @@ Object.assign(handlers,{
  streetPractice:()=>{if(!localMode&&location.protocol==='https:')dialog('电脑复盘',
   '<p>从十个演练案例里选一项，生成讲解、复核清单或交接样例。</p>'+
   '<p class="note">只发送选中的虚构案例。不会读取照片、工单或值班记录。</p>'+
-  '<p>请在电脑上解压，双击「复盘」。需要 Node.js 24 运行程序，并在官方客户端 Codex 登录自己的 ChatGPT 账号。手机查看值班记录无需安装。</p>'+
+  '<p>请在电脑上解压，双击「复盘」。需要 Node.js 24，并在这台电脑设好自己的 Claude 密钥（Windows 用户环境变量 ANTHROPIC_API_KEY）。手机查看值班记录无需安装。</p>'+
   '<div class="actions">'+btn('下载复盘','streetPack','primary')+'</div>')},
  streetPack:async()=>{
   if(localMode||location.protocol!=='https:'||location.hostname!=='js-sfhy.com')throw Error('请从原入口打开')
   const r=await fetch('app/practice01.zip',{mode:'same-origin',credentials:'same-origin',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)})
   if(!r.ok)throw Error('请从原入口重开')
   const bytes=await r.arrayBuffer()
-  if(bytes.byteLength!==11924||Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('')!=='1b8c9e2a3ba609238c7ba222140925fff09ba28cff119b5375a86555648f8dc5')throw Error('下载不完整，请刷新后重试')
+  if(bytes.byteLength!==783233||Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('')!=='8597c7fa239548e9c553f3c05733a4828bf2af19eb54434b9eaa9af82cbcb3cc')throw Error('下载不完整，请刷新后重试')
   download('平安街区-电脑复盘.zip',bytes,'application/zip')
  },
  invite:()=>dialog('邀请成员',field('登录账号','inviteUser','','text','maxlength="24" placeholder="2 至 24 位汉字、字母或数字"')+field('显示名称','inviteName','','text','maxlength="16"')+btn('生成邀请','actMember:invite','primary')),
