@@ -4,7 +4,7 @@ const liveUnit=()=>true
 const el=x=>document.querySelector(x)
 const namesLab={3:'倒地救助',8:'遮面核查',99:'协查来函'}
 const tabIds=[3,8,99]
-if(location.protocol==='https:'||location.protocol==='http:')el('#fallJump').innerHTML='<a href="./#fall" style="display:inline-block;color:#134f9b;font-weight:700;padding:12px 0">第 03 题 · 拍照换图识别　›</a>'
+if(location.protocol==='https:'||location.protocol==='http:')el('#fallJump').innerHTML='<a href="./#fall" class="ndJump">第 03 题 · 拍照换图识别　›</a>'
 function loadScene(n){
  if(D.events.some(e=>e.n===n))return
  const now=Date.now()

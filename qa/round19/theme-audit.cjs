@@ -11,7 +11,6 @@ const ops=path.resolve(__dirname,'../..')
 const out=path.resolve(process.argv[2]||path.join(__dirname,'theme'))
 fs.mkdirSync(out,{recursive:true})
 const kit=url.pathToFileURL(path.join(ops,'offline12/启动.html')).href
-const lab=url.pathToFileURL(path.join(ops,'site/dispatch.html')).href
 const ORIGIN='http://street.localhost/'
 const type=f=>({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.bin':'application/octet-stream','.json':'application/json','.zip':'application/zip'})[path.extname(f)]||'application/octet-stream'
 
@@ -111,7 +110,8 @@ const views=[
  ['查验01',kit+'#verify01',[]],
  ['计数独立页',kit+'#count',[]],
  ['倒地独立页',kit+'#fall',[]],
- ['联动演练',lab,[]],
+ // 联动演练按网站地址打开：「第 03 题」跳转链接只在 http(s) 下出现，用文件打开测不到
+ ['联动演练',ORIGIN+'dispatch.html',[],'guest'],
  ['登录页',ORIGIN,[],'guest'],
  ['主管值班中心',ORIGIN,['tab:10'],'owner'],
  ['我的账号',ORIGIN,['tab:14'],'owner'],

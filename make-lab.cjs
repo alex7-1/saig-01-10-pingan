@@ -14,7 +14,9 @@ module.exports=({write,read})=>{
  const mode=read('app/mode.js'),modeHash=crypto.createHash('sha256').update(mode).digest('base64')
  if(mode.includes('</script'))throw Error('mode.js must be inline-safe')
  const {makeDark}=require('./make-dark.cjs')
- const labCss=read('app/notify.css')+'\n'+makeDark([read('app/notify.css')])+read('app/mode-fix.css')+
+ // 「第 03 题」跳转链接只在网站上出现（lab.js），颜色放样式里，暗色由 make-dark.cjs 一并生成
+ const jumpCss='.ndLab .ndJump{display:inline-block;color:#134f9b;font-weight:700;padding:12px 0}\n'
+ const labCss=read('app/notify.css')+'\n'+jumpCss+makeDark([read('app/notify.css'),jumpCss])+read('app/mode-fix.css')+
   '.ndLabTools{display:flex;align-items:center;gap:8px}.ndLab .modeBtn{display:inline-flex;align-items:center;gap:5px;color:white;border:1px solid #ffffff80;background:#00488573;padding:6px 10px;border-radius:6px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}.ndLab .modeBtn:hover{background:#084083}.ndLab .ndLabTop .modeBtn span{padding:0;border:0;background:none;color:inherit;font-size:inherit;border-radius:0;letter-spacing:0}\n'
  const lab=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-${modeHash}' 'sha256-${hash}'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
