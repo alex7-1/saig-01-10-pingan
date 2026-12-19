@@ -1,0 +1,33 @@
+.scope15,.snapshot15 .between,.task15,.transfer15 .switch15{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.scope15{margin:4px 0 14px}
+.switch15{display:inline-flex;gap:4px;border-radius:10px;background:#e6edf7;padding:4px;max-width:100%}
+.switch15 button{background:transparent;color:#365272;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;font-size:14px;font-weight:600;box-shadow:none;padding:7px 12px}
+.switch15 button.current,.transfer15 .switch15 button{background:white;border-color:#dbe5f1;color:#07579d;box-shadow:0 2px 6px #21385812}
+.switch15 b{font-size:16px;font-variant-numeric:tabular-nums}
+.transfer15{margin-bottom:14px}
+.transfer15 .switch15{display:flex;margin:12px 0;background:none;padding:0}
+.transfer15 .switch15 button{flex:1}
+.transfer15 .switch15 .waiting{background:#fff8e6;border-color:#edd89e;color:#845009}
+.transfer15 summary{cursor:pointer;color:#115d99;padding:6px 0;font-weight:600}
+.task15,.snapshot15{background:#f1f6fc;border:1px solid #dce8f6;padding:12px;border-radius:10px}
+.task15 b,.task15 small{display:block;overflow-wrap:anywhere}
+.task15 span{min-width:0;max-width:46%}
+.snapshot15 p{margin:6px 0}
+.snapshot15 .actions{margin-top:10px}
+.routeImage{position:relative;max-width:100%;margin:auto}
+.routeImage img{display:block;max-height:52vh;max-width:100%;width:auto;height:auto}
+.routeImage i{position:absolute;border:2px solid #22ebba;box-shadow:0 0 0 1px #073a4a}
+.savedRoutes summary{cursor:pointer;color:#115d99}
+#find .form2>*{min-width:0}
+#find input,#find select{max-width:100%;min-width:0}
+.shiftBar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:#245075;margin:0 0 10px}
+.shiftBar span{margin-right:auto}
+.shot.shiftShot{background:#e8f1ff;display:flex;align-items:center;justify-content:center;min-height:44px;text-align:center;color:#164479;font-size:12px}
+.shot.preview.shiftShot{min-height:96px;font-size:16px}
+#case .trail div,.itemRow,#queue .incident{overflow-wrap:anywhere}
+@media(max-width:580px){
+ .transfer15 .switch15{gap:5px}
+ .transfer15 .switch15 button{flex-direction:column;gap:2px;font-size:13px;min-width:0;padding:6px 1px}
+ .scope15 .switch15{width:100%}
+ .scope15 .switch15 button{padding:7px 2px;flex:1}
+}

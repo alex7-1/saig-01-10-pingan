@@ -1,0 +1,9 @@
+Head detector, original weights: tinylens/head-detector-small
+D-FINE nano, quantized ONNX. Author and publisher: tinylens.
+https://huggingface.co/tinylens/head-detector-small/tree/c9ec90d7414daf7e2453577437ccd18dd392ae4d
+Apache License 2.0, full license text in YOLOX-Apache-2.0.txt.
+Starting model: D-FINE, ustc-community/dfine-nano-coco. Training annotations: Open Images V7 (Google, CC BY 4.0). Training images not distributed.
+The person detector YOLOX-S is distributed by OpenCV Zoo under Apache License 2.0.
+https://github.com/opencv/opencv_zoo/tree/main/models/object_detection_yolox
+The two detectors are separate from the matching, counting and review logic.
+Offline browser change in Street 15. Two position constants and four post-Sin/Cos casts were kept in float32 for browser compatibility. The trained weights are unchanged.

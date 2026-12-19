@@ -1,0 +1,33 @@
+.capture13 .barTools14 .mark16{min-width:44px;background:#144675;color:#e3f3ff}
+.capture13 .barTools14 .mark16:disabled{opacity:.6}
+.capture13 dialog.manual16{color:#ecf5ff;background:#0a233e;width:min(100vw,680px);max-width:100vw;max-height:100dvh;border:0;border-radius:12px;padding:13px;margin:auto;box-shadow:0 12px 64px #01081180;overflow:auto}
+.capture13 dialog.manual16[open]{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.capture13 dialog.manual16::backdrop{background:#020b18e8}
+.manual16 .manualBar16{display:flex;align-items:center;gap:9px;min-width:0}
+.manual16 .manualBar16 button{margin-left:auto;white-space:nowrap;min-width:65px;padding:8px 13px}
+.manualBar16 span,.manualBar16 time{font-size:13px;color:#c4def7}
+.manual16 .manualScene16{display:grid;place-items:center;max-width:100%;min-height:110px;background:#05182a;border-radius:8px;overflow:hidden}
+.manual16 .paper16{position:relative;display:table;margin:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;max-width:100%;cursor:crosshair}
+.manual16 .paper16 img{width:auto;height:auto;max-height:56dvh;max-width:100%;display:block;pointer-events:none}
+.manual16 .paper16 span{position:absolute;border:2px solid #ffc96a;background:#ffbc481c;box-shadow:0 0 0 1px #17243b,0 0 0 1px #17243b inset;pointer-events:none}
+.manual16 .paper16 span[hidden]{display:none}
+.manual16 .types16{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.manual16 .types16 button{font-size:15px;min-height:44px;padding:6px;min-width:0}
+.manual16 .types16 button[aria-pressed=true]{color:#102f51;background:#a5eaff;border-color:#cdf3ff;font-weight:700}
+.manual16 .commit16:not(:disabled){background:#ffc25b;color:#162a42;font-weight:700;border-color:#ffdc91}
+.manual16 .commit16:disabled{opacity:.62}
+@media(max-width:370px){
+ .unified15.capture13 .barTools14{gap:4px}
+ .unified15.capture13 .barTools14 button{min-width:42px;padding:6px 7px;font-size:13px}
+ .unified15.capture13 .bar13>div:first-child{font-size:14px}
+ .unified15.capture13 .bar13 small{font-size:10px}
+ .capture13 dialog.manual16{padding:9px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .capture13 dialog.manual16[open]{width:min(100vw,790px);grid-template-columns:minmax(0,1fr) 240px;align-items:center}
+ .manual16 .manualScene16{grid-row:1/4;grid-column:1}
+ .manual16 .paper16 img{max-height:86dvh}
+ .unified15.capture13 .barTools14{gap:3px}
+ .unified15.capture13 .barTools14 button{min-width:40px;padding:6px;font-size:12px}
+ .unified15.capture13 .bar13 b{font-size:13px}
+}

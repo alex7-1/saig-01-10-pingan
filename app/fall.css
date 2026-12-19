@@ -1,0 +1,22 @@
+.fallCard{max-width:1140px;margin:auto;padding:20px!important;font-variant-numeric:tabular-nums}
+.fallHead,.fallWarn,.fallMore,.fallKeys,.fallStrip,.fallInputs{display:flex;align-items:center;gap:10px}
+.fallHead{justify-content:space-between;margin-bottom:12px;font-weight:600;font-size:14px}
+.fallHead>span{color:#515f76}.fallHead>span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#90a5c1;margin-right:7px}.fallHead>span.isReady{color:#007359}.fallHead>span.isReady:before{background:#029876}
+.fallWork{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:26px}.fallWork>*{min-width:0}
+.fallImage,.fallBlank{display:flex;align-items:center;justify-content:center;min-height:310px;border-radius:10px;overflow:hidden;background:#122e50}
+.fallImage>div{position:relative;max-width:100%}.fallImage img{display:block;max-height:420px;max-width:100%;width:auto;height:auto}
+.fallImage i{position:absolute;outline:2px solid #ffdf56;box-shadow:0 0 0 1px #281a0066 inset}
+.fallBlank{flex-direction:column;background:linear-gradient(118deg,#eff7ff,#e1eeff);border:1px dashed #98b8e3;color:#225694;gap:9px}.fallBlank span,.fallNote span{color:#4c6585;font-size:13px}
+.fallPanel{display:grid;gap:14px}.fallPanel small{font-size:13px;color:#51647c}.fallNote{display:grid;gap:6px}.fallNote b{font-size:19px;color:#163e75}
+.fallRead{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start;gap:4px}.fallRead div{display:grid;gap:4px}.fallRead b{font-size:clamp(15px,1.5vw,22px);color:#0c467f}.fallRead.down #fPose{color:#ad4304}
+.fallStamp{font-size:13px;color:#405673}.fallWhy{margin:0!important;color:#354b66;font-size:14px}
+.fallKeys>button{flex:1;min-height:46px;padding:6px!important;white-space:nowrap}.fallMore{flex-wrap:wrap;gap:6px}.fallMore button{padding:7px 10px}
+.fallStrip{padding:14px 0 2px;overflow:auto}.fallStrip button{display:grid;flex:0 0 88px;gap:4px;text-align:center;padding:4px}.fallStrip button.active{background:#eaf4ff;border-color:#1863c6}.fallStrip img{width:80px;height:54px;object-fit:cover;border-radius:4px}.fallStrip b,.fallStrip small{font-size:12px}
+.fallWarn{flex-wrap:wrap;margin:0 0 12px;background:#fff4eb;border:1px solid #f5ccb3;border-left:4px solid #e05916;color:#9e3200;border-radius:6px;padding:12px}
+.fallWarn.resolved{background:#eaf6ff;border-color:#acd0f1;color:#22568e}.fallWarn div{flex:1 1 230px;display:grid;gap:4px}.fallWarn small{color:#485970}
+.fallInputs{flex-wrap:wrap}.fallInputs label{flex:1 1 125px;min-width:0}.fallInputs input,.fallInputs select{box-sizing:border-box;min-width:0;width:100%;max-width:100%}
+.fastChoice{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#edf5ff;padding:4px 9px;border-radius:6px;color:#23476e;font-size:13px}.fastChoice button{flex:none;font-size:13px;padding:5px!important}.fastChoice span{line-height:1.45}.fastChoice button:focus-visible{outline:2px solid #1863c6}
+#fallError:empty{display:none}#fallError{color:#b02916;font-size:14px}#fallStop{margin-top:12px}
+.fallCard input[hidden]{display:none!important}
+@media(max-width:780px){.fallCard{padding:13px!important}.fallWork{display:block}.fallBlank{min-height:158px}.fallImage{min-height:148px}.fallImage img{max-height:228px}.fallPanel{gap:10px;margin-top:14px}.fallNote b{font-size:16px}.fallRead b{font-size:16px}.fallHead{margin-bottom:7px}.fallKeys{gap:6px}.fallKeys button{font-size:14px}.fallWarn{padding:9px;font-size:14px;gap:6px}.fallMore button{font-size:13px;padding:6px}.fallPanel small{font-size:12px}.fallStamp{font-size:12px}}
+

@@ -1,0 +1,11 @@
+# 不进公开库：构建产物、模型权重、数据库、密钥和依赖
+site/
+delta/
+offline12/
+node_modules/
+data/
+*.bin
+*.onnx
+*.sqlite
+*.env
+.env*

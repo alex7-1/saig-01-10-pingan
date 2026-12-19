@@ -1,0 +1,28 @@
+RF-DETR Small by Roboflow, Apache License 2.0
+Project https://github.com/roboflow/RF-DETR
+Model https://huggingface.co/onnx-community/rfdetr_small-ONNX/tree/63463b68b200177d1fea7015f11f3cebb0ba4eeb
+Browser package contains an unmodified ONNX export, packaged with base64 encoding.
+SHA-256 121cc1476a7b69d865ca4bdc2bca59a3239020d227e4c3f35a811bef81aeb7f1
+The self-hosted CPU variant was converted from the same FP32 export.
+Changes: fixed 512 x 512 input, OpenVINO conversion and mixed-precision post-training quantization with NNCF.
+CPU binary SHA-256 b7e0fe9839ca2b4295cc5c3026f3c20dd4d52464d4e3b4b9cb6cc00edf4c40a8
+CPU graph SHA-256 3a74421215f134b9721fd05993dae8aa9234ab454f9dc0e78062057160c6e08e
+The application uses RGB normalization, maps category numbers to its internal labels and consolidates overlapping detections.
+Apache License 2.0 text is included with this package in YOLOX-Apache-2.0.txt.
+No endorsement by Roboflow or the ONNX Community is implied.
+
+Local geometry calibration for people counting
+Street 16 uses anonymous detection geometry and confidence votes. The small
+derived decision trees were fitted on 985 images in the train2017 split of
+Microsoft COCO. A further 239 images in train2017 were held out for tuning.
+The underlying pictures are not part of this package. The calibration uses
+no personal records, names, face features, test captures or validation data.
+COCO Consortium, Microsoft Common Objects in Context, Lin et al., ECCV 2014.
+Annotations (c) COCO Consortium, CC BY 4.0
+https://cocodataset.org/dataset/termsofuse.htm
+https://creativecommons.org/licenses/by/4.0/
+The calibration subset used stills attributed by COCO to Flickr contributors
+under CC BY 2.0. Original credits and links remain in instances_train2017.json.
+https://creativecommons.org/licenses/by/2.0/
+Filtering, grouping into traffic classes and conversion to relative object
+positions are local modifications. No endorsement is implied.

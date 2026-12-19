@@ -1,0 +1,98 @@
+.ndPanel,.ndPanel *,.ndLab,.ndLab *{box-sizing:border-box}
+.ndPanel,.ndLab{font:15px/1.55 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;--ndDeep:#092e60;--ndBrand:#075db2;--ndLine:#d6e3f2;color:#1c3758}
+.ndPanel p,.ndPanel h3,.ndLab h1,.ndLab h2,.ndLab p{margin:0}
+.ndPanel small,.ndLab small{color:#526c88;font-size:13px}
+.ndPanel svg,.ndBand svg{flex-shrink:0;vertical-align:middle}
+.ndPanel .ndAlarm,.ndRow,.ndDept,.ndAct,.ndReceipt,.ndBand,.ndFooter,.ndLabTop,.ndLabActions,.ndLabHead{display:flex;align-items:center;gap:12px}
+.ndAlarm{background:#fff5e6;padding:15px 18px;border:1px solid #f4d7a5;border-radius:8px;color:#943e08}
+.ndAlarm>div{flex:1}.ndAlarm strong{display:block;font-size:19px}.ndAlarm small{color:#815228}
+.ndFlag,.ndLocal{display:inline-block;font-size:13px;font-weight:600;color:#93400e;background:#ffe1b3;white-space:nowrap;border-radius:4px;padding:4px 9px}
+.ndRow,.ndReceipt,.ndFooter,.ndLabTop,.ndLabActions,.ndLabHead{justify-content:space-between}
+.ndColumns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:18px}
+.ndFacts,.ndTarget{min-width:0}.ndTarget{padding:4px 0}.ndTarget h3{font-size:19px;color:var(--ndDeep)}
+.ndLocal{color:#0b6285;background:#e6f5fb}
+.ndImage{display:grid;place-items:center;position:relative;background:#0c2341;border-radius:7px;overflow:hidden}
+.ndImage img{width:100%;height:clamp(220px,31vh,354px);display:block;object-fit:contain}
+.ndImage span{position:absolute;left:9px;bottom:9px;padding:3px 8px;background:#081c36e6;color:white;font-size:12px;border-radius:3px}
+.ndFrames{display:flex;gap:7px;overflow-x:auto;padding:9px 0 0}
+.ndPanel button.ndButton,.ndLab button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid #c8d9ea;background:white;color:#134d8f;border-radius:6px;min-height:41px;padding:8px 13px;font:600 14px/1.5 "Microsoft YaHei","PingFang SC",sans-serif;white-space:nowrap;max-width:100%}
+.ndPanel button.ndButton:hover,.ndLab button:hover{border-color:#1375ce;background:#edf6ff;color:#124e88}
+.ndPanel button.ndButton.ndBlue,.ndLab button.ndBlue{background:var(--ndBrand);border-color:var(--ndBrand);color:white}
+.ndPanel button.ndButton.ndBlue:hover,.ndLab button.ndBlue:hover{background:#004988}
+.ndPanel button.ndButton:disabled,.ndLab button:disabled{cursor:default;color:#62768d;background:#eaf0f6;border-color:#dde6ef;opacity:1}
+.ndPanel button.ndButton.ndAccept{color:#007053;background:#e6f7f1;border-color:#afd8cb}
+.ndPanel .ndFrames button.ndButton{display:grid;min-width:68px;gap:2px;flex:1;padding:3px;font-size:11px;font-weight:500;line-height:1.4;justify-items:center;grid-template-columns:minmax(0,1fr)}
+.ndFrames img{width:100%;height:54px;object-fit:cover;border-radius:3px}
+.ndPanel .ndFrames button.ndButton.ndActive{background:#e6f2ff;border-color:#0069c2;box-shadow:inset 0 0 0 1px #0069c2}
+.ndCopy{margin:13px 0;line-height:1.6}.ndCopy b{color:var(--ndDeep);font-size:16px}.ndCopy p{margin-top:3px;color:#465c74}
+.ndAct{gap:8px;flex-wrap:wrap}.ndAct .ndBlue{flex:1}
+.ndText{font-size:14px;color:#566c83;padding:8px 0 13px}
+.ndPreview{padding:13px 15px;background:#f0f6fc;border-radius:6px;display:grid;gap:4px;border-left:4px solid #528cc2;overflow-wrap:anywhere}
+.ndPreview b{color:#174e85;font-size:13px}.ndPreview span{font-size:14px}
+.ndDept{border-bottom:1px solid var(--ndLine);padding:15px 1px;flex-wrap:wrap;gap:10px}
+.ndDeptText{flex:1;min-width:80px}.ndDeptText b,.ndDeptText small{display:block}.ndDeptText b{font-size:16px;color:#142f54}.ndUnitIcon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e8f2ff;color:var(--ndBrand)}
+.ndDept[data-unit=care] .ndUnitIcon{background:#fff0ee;color:#bd4145}
+.ndDept[data-unit=patrol] .ndUnitIcon{background:#e6f6f5;color:#087a79}
+.ndReceipt{width:100%;font-size:13px;color:#536a82;padding-left:52px}.ndPanel .ndButton.ndLink{color:#a64a12;padding:0 8px;border-color:transparent;min-height:30px}
+.ndDone{color:#00755a;font-weight:600}.ndPanel .ndWide{width:100%;margin-top:12px}
+.ndResult:not(:empty){padding:10px 11px;background:#ecf6fd;color:#144d83;margin-top:10px;font-size:14px}
+.ndLog{padding-top:14px;margin-top:18px;border-top:1px solid var(--ndLine);font-size:14px}
+.ndLog summary{cursor:pointer;font-weight:600;color:#0f417a}
+.ndLog>div{display:flex;gap:14px;margin-top:11px;border-left:3px solid #a1c9ee;padding-left:11px;overflow-wrap:anywhere}.ndLog small{display:block;color:#5e6e82}
+.ndLog time{color:#516982;font-variant-numeric:tabular-nums}
+.ndFile{display:grid;gap:15px;background:linear-gradient(125deg,#f1f7ff,white);border:1px solid #c8daeb;padding:22px;border-radius:7px}
+.ndFile>div{font-size:13px;letter-spacing:.05em;color:#205589}.ndFile>b{font-size:22px;border-bottom:1px solid var(--ndLine);padding-bottom:15px}
+.ndLab{margin:0;background:#eef4fa}
+.ndLabTop,.ndLab main{width:min(100%,1050px);margin:auto;padding:20px 25px}
+.ndLabTop{min-height:96px}
+.ndLab header{background:linear-gradient(106deg,#062858,#0752a2 70%,#2784c6);color:white;border-bottom:4px solid #3795d5}
+.ndLab h1{font-size:24px;letter-spacing:.04em}.ndLab header small{color:#d4e9ff;font-size:13px;letter-spacing:.2em}
+.ndLabTop span{font-size:14px;padding:6px 11px;border-radius:4px;border:1px solid #ffe7a8;color:#ffedb4;background:#253e67}
+.ndLab #labNav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.ndLab #labNav button{display:grid;grid-template-columns:1fr auto;justify-items:start;gap:1px 10px;padding:13px 17px;border-color:var(--ndLine);align-items:center}
+.ndLab #labNav button[aria-pressed=true]{border-color:#2474be;box-shadow:inset 0 0 0 1px #2474be;background:#f7fbff}
+.ndLab #labNav b{font-size:18px;grid-column:1}.ndLab #labNav em{font:500 13px/1.6 "Microsoft YaHei",sans-serif;background:#edf4fb;padding:3px 8px;border-radius:4px;grid-column:2;grid-row:1/3;align-self:center}
+.ndLab #labNav small{font-weight:400}
+.ndLabHead{padding:10px 0;min-height:56px}.ndLab #labHelp{color:#4d6680;font-size:14px}
+.ndLab #playAgain{background:transparent;border:0;padding:3px;min-height:34px}
+.ndLab #playAgain[hidden]{display:none}
+.ndLab #labEvent{background:white;border:1px solid var(--ndLine);border-radius:9px;padding:20px;box-shadow:0 2px 9px #29496209}
+.ndLab button:focus-visible,.ndPanel button:focus-visible{outline:3px solid #efa01b;outline-offset:2px}
+.ndLab .ndFooter{margin:16px 0 0}.ndLab .ndFooter button{min-width:0}
+.ndLab .ndFootnote{font-size:12px;color:#61778c;text-align:center;margin-top:15px}
+.ndLab dialog{max-width:94vw;width:500px;border:0;border-top:4px solid #13549b;border-radius:8px;color:#19334f;padding:20px}
+.ndLab dialog::backdrop{background:#001a3c8a}
+.ndLab dialog h2{font-size:19px;margin-bottom:14px}.ndLab dialog p{margin-bottom:16px}
+.ndLab pre{white-space:pre-wrap;line-height:1.7;font-size:14px;max-height:55vh;overflow:auto}
+.ndReplay{display:flex;align-items:center;gap:26px;flex-wrap:wrap}.ndReplay img{max-width:100%;display:block}.ndReplay p{margin:12px 0}
+dialog.ndWindow{width:min(990px,94vw);background:#fff;color:#1a3555}
+dialog.ndWindow>.stack{gap:9px}dialog.ndWindow .dialogPick{display:none}
+.ndBand{background:#fff6e7;border:1px solid #f2d4a2;color:#85420e;border-radius:6px;padding:12px 14px;margin:0 0 15px}
+.ndBand>div{flex:1;min-width:0}.ndBand b,.ndBand small{display:block;color:#783d0f}
+.ndBand button{color:#8d3907;border-color:#dbab6b;padding:8px 12px}
+.ndLaunch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ndLaunch button{display:flex;align-items:center;justify-content:center;gap:5px;width:100%}
+.ndLaunch small{font-size:12px;color:#536b80}
+#noticeFloat{position:fixed;top:10px;left:50%;transform:translateX(-50%);width:min(94vw,530px);z-index:39;box-shadow:0 6px 38px #04275a3b}
+.signBody .ndDemoEntry{display:flex;min-height:46px;margin-bottom:10px}
+.ndWindow #noticeBox{min-width:0}.ndWindow .ndColumns{max-width:100%}
+.ndDemoEntry{background:#e9f3ff;color:#024b96;border:1px solid #bfd6ef;border-radius:5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;min-height:39px;gap:7px;text-decoration:none;padding:7px 11px}
+.ndLabLink{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.ndLabLink small{font-size:13px}
+.ndDemoEntry:hover{background:#dceeff}.ndDemoEntry svg{width:18px;height:18px}
+@media(max-width:730px){
+ .ndColumns{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:12px}.ndPanel .ndAlarm{gap:9px;padding:11px}.ndAlarm strong{font-size:17px}.ndAlarm small{font-size:12px}
+ .ndLab .ndLabTop,.ndLab main{padding:14px 12px}.ndLabTop{min-height:78px}.ndLab h1{font-size:20px}.ndLabTop span{font-size:12px;padding:5px 6px;white-space:nowrap}.ndLab header small{font-size:12px}
+ .ndLab #labNav{gap:6px}.ndLab #labNav button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:9px 3px}
+ .ndLab #labNav b{font-size:15px}.ndLab #labNav em{font-size:12px;padding:1px 7px}.ndLab #labNav small{font-size:11px}
+ .ndLab #labEvent{padding:12px}.ndImage img{height:clamp(155px,25vh,245px)}.ndLab #labHelp{font-size:12px}.ndLabHead{gap:8px;padding:7px 0;min-height:46px}
+ .ndLab .ndPanel .ndFrames img,.ndPanel .ndFrames img{height:40px}.ndPanel .ndFrames button.ndButton{min-width:58px;font-size:10px}
+ .ndCopy{margin:8px 0;font-size:14px}.ndCopy b{font-size:15px}.ndTarget{border-top:1px solid var(--ndLine);padding-top:13px}
+ .ndTarget h3{font-size:17px}.ndDept{padding:12px 0;gap:7px}.ndDeptText b{font-size:15px}.ndReceipt{padding-left:45px}
+ .ndDeptText small{font-size:12px}.ndLab .ndFooter{flex-wrap:wrap;gap:6px}.ndLab .ndFooter button{padding:7px 10px;font-size:13px}
+ .ndPreview{padding:10px}.ndPreview span{font-size:13px}.ndUnitIcon{width:36px;height:36px}.ndPanel button.ndButton{padding:8px 11px}
+ .ndBand{padding:10px;gap:7px}.ndBand>svg{display:none}.ndBand button{padding:8px;font-size:13px}
+ .ndLabLink small{font-size:12px}.ndLabLink .ndDemoEntry{padding:6px 10px;font-size:13px}
+ dialog.ndWindow{padding:13px}
+}
+@media(max-width:370px){.ndPanel .ndAlarm>svg{display:none}.ndDept .ndUnitIcon{display:none}.ndPanel .ndFrames button.ndButton{min-width:55px}.ndLabTop{gap:6px}.ndLab h1{font-size:18px}.ndLabTop span{font-size:11px}.ndReceipt{padding-left:0}.ndDemoEntry{font-size:13px}.ndLab #labEvent{padding:9px}}
+

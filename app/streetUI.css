@@ -1,0 +1,196 @@
+/* Only size the extra controls. Colours and page layout come from the original desk. */
+.pagebar:has(#searchInput){flex-wrap:wrap}
+.pagebar:has(#searchInput)>.row{flex-wrap:wrap;min-width:0}
+.pagebar #searchInput{width:clamp(195px,19vw,285px);max-width:100%;font-size:14px}
+.board .deskQuick,.board .deskReport{flex-wrap:wrap;gap:6px}
+.board .deskReport{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.board .deskAdvice{display:block;margin:4px 0}
+#case .preview[role=button]:focus-visible{outline:3px solid var(--azure)}
+@media(max-width:640px){
+ .pagebar:has(#searchInput)>.row{width:100%;justify-content:space-between}
+ .pagebar #searchInput{width:0;flex:1;min-width:130px;padding:8px 10px}
+ .pagebar:has(#searchInput)>.actions{flex-wrap:wrap}
+ .board .deskQuick button{padding:7px}
+}
+
+/* 平安街区功能键。只在现有操作区绘制键面，点位和整条记录保持原样。 */
+:is(.pagebar>.actions,.deskReport,.deskQuick,#case>.actions,.task15,#find .actions,.ndBand,.tools15) button:not([hidden]),
+:is(#shell,#pop) button:is([data-act^="send:"],[data-act^="decide:"],[data-act="assignSave"],[data-act="restart"],[data-act="wipe"],[data-act^="event:"],[data-act^="traceFound:"],[data-act^="save:"],[data-act="guest"],[data-act="localDesk"]),
+:is(#entry,#pop) button.primary:not([hidden]){
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;vertical-align:middle;
+ max-width:100%;min-width:0;min-height:44px;padding:8px 13px;
+ border:1px solid var(--rim,#9cb9d7);border-bottom:3px solid var(--edge,#769abc);
+ border-radius:7px 7px 6px 6px;background:linear-gradient(to bottom,var(--cap-top,#fff),var(--cap-base,#eef5fd));
+ box-shadow:inset 0 1px var(--shine,#fff);color:var(--ink-key,#124a82);
+ font-size:14px;line-height:1.35;font-weight:600;white-space:normal;overflow-wrap:anywhere;letter-spacing:.015em;
+ touch-action:manipulation;cursor:pointer;transition:filter .14s,transform .12s,border-color .14s;
+}
+:is(#shell,#pop) :where(.pagebar>.actions,.deskReport,.deskQuick,#case>.actions,.task15,#find .actions,.ndBand,.tools15) button.tiny,
+#shell button:is([data-act^="send:"],[data-act^="traceFound:"],[data-act^="save:"],[data-act="localDesk"]){
+ min-height:36px;font-size:13px;padding:6px 9px;gap:5px;border-bottom-width:2px
+}
+#shell .pagebar>.actions button svg{margin:0;color:var(--symbol)}
+:is(#shell,#pop) button:is([data-act="streetFind"],[data-act="export"],[data-act="assignSave"],[data-act^="decide:"],[data-act="review:1"],[data-act="review:3"],[data-act^="send:"],[data-act^="event:"],[data-act="guest"]),
+#shell :is(#find .actions,.pagebar>.actions,.deskQuick) button.primary,
+#pop button.primary,#entry button.primary{
+ --cap-top:#0876d6;--cap-base:#0355ad;--ink-key:white;--rim:#004f9d;--edge:#003a79;
+ --rule:#8dccff9c;--shine:#80c8ff99;--symbol:white
+}
+#shell .pagebar:has(#searchInput)>.actions button.openHub15,
+#shell .pagebar:has(#searchInput)>.actions button[data-act="samples"],
+#shell .deskReport button[data-act="tab:11"]{
+ --cap-top:#f6fbff;--cap-base:#d5eaff;--ink-key:#064b92;--rim:#77abdc;--edge:#407bb5;
+ --shine:#fff;--symbol:#0558ac
+}
+:is(#shell,#pop) button:is([data-act="review:2"],[data-act="decide:2"],[data-act="noticeQueue"]){
+ --cap-top:#fffdf9;--cap-base:#fff0d9;--rim:#d7a15c;--edge:#bc7822;--ink-key:#884008;--symbol:#aa5009;--rule:#e4bd8c
+}
+:is(#shell,#pop) button:is([data-act="restart"],[data-act="wipe"],.warn){
+ --cap-top:#c73931;--cap-base:#a81d22;--rim:#8e151b;--edge:#730e16;--ink-key:#fff;--shine:#ffffff4d;--symbol:white
+}
+#shell :is(.deskQuick,.deskReport,#find) button.flat,#shell .pagebar button[data-act="resetDemo"]{
+ --cap-top:#fff;--cap-base:#f4f7fb;--rim:#c3d0de;--edge:#a4b8cf;--ink-key:#385576;--symbol:#456987
+}
+/* 24 单位线图标。只标记已有动作，不改按钮文字、事件或权限。 */
+:is(#shell,#pop) :is(button[data-act="streetFind"],#find .actions button.primary):not(:has(svg)){
+ --glyph-label:"";--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8V5a2 2 0 0 1 2-2h3m6 0h3a2 2 0 0 1 2 2v3M3 14v3a2 2 0 0 0 2 2h3M16 11a5 5 0 1 1-10 0 5 5 0 0 1 10 0Zm-1.3 3.7L21 21M11 9v4m-2-2h4'/%3E%3C/svg%3E")
+}
+:is(#shell,#pop) :is(button[data-act="review:1"],button[data-act="decide:1"],button[data-act^="event:"]):not(:has(svg)){
+ --glyph-label:"";--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.5 21 6v5.5c0 4.7-4.1 8.3-9 10.1-4.9-1.8-9-5.4-9-10.1V6zM7.8 11.6l3 3 5.6-5.8'/%3E%3C/svg%3E")
+}
+:is(#shell,#pop) :is(button[data-act="review:2"],button[data-act="decide:2"]):not(:has(svg)){
+ --glyph-label:"";--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.4a8.6 8.6 0 1 0 0 17.2 8.6 8.6 0 1 0 0-17.2ZM6 18 18 6'/%3E%3C/svg%3E")
+}
+:is(#shell,#pop) :is(button[data-act="review:3"],button[data-act="decide:3"],button[data-act="assignSave"]):not(:has(svg)){
+ --glyph-label:"";--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4H4v17h16V4h-2M9 3h6v4H9zM8 14l3 3 5-6'/%3E%3C/svg%3E")
+}
+:is(#shell,#pop) :is(button[data-act="review:0"],button[data-act="decide:0"],button[data-act="streetClear"],button[data-act="reset"],button[data-act="resetDay"],button[data-act="resetDemo"]):not(:has(svg)){
+ --glyph-label:"";--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5v5h5M4.6 9.2A8 8 0 1 1 5 16'/%3E%3C/svg%3E")
+}
+:is(#shell,#pop) :is(button[data-act^="source:"],button[data-act^="inspect:"]):not(:has(svg)){
+ --glyph-label:"";--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v17h18M7 16v-3m5 3V9m5 7v-5M6.5 8.5 12 4l4.8 2.9L21 3.5'/%3E%3C/svg%3E")
+}
+:is(#shell,#pop) :is(button[data-act^="caseReport:"],.deskReport button[data-act="tab:11"],button[data-act="backDaily"]):not(:has(svg)){
+ --glyph-label:"";--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 4H5v17h14V4h-3M9 2.5h6v4H9zM8.5 11H15m-6.5 4H13M8.5 18h3'/%3E%3C/svg%3E")
+}
+:is(#shell,#pop) :is(button[data-act="streetExport"],button[data-act="export"],button[data-act^="save:"]):not(:has(svg)){
+ --glyph-label:"";--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10V3h8l5 5v2m-5-7v5h5m-6 2v8m-3-3 3 3 3-3M4 16v5h16v-5'/%3E%3C/svg%3E")
+}
+:is(#shell,#pop) :is(button[data-act^="assign:"]):not(:has(svg)){
+ --glyph-label:"";--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 14v-2a3 3 0 0 1 3-3h3a3 3 0 0 1 3 3v2M10.5 5.5a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM6 18h14m-4-4 4 4-4 4M16 4h5m-5 4h4'/%3E%3C/svg%3E")
+}
+:is(#shell,#pop) :is(button[data-act="streetCrowd"]):not(:has(svg)){
+ --glyph-label:"";--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 10a4 4 0 1 0 8 0 4 4 0 1 0-8 0Zm-2.5 10v-1a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4v1M4 7a3 3 0 0 0 1 5m15-5a3 3 0 0 1-1 5M2 18v-1q0-2 2.5-2.5M22 18v-1q0-2-2.5-2.5'/%3E%3C/svg%3E")
+}
+:is(#shell,#pop) :is(button[data-act^="send:"]):not(:has(svg)){
+ --glyph-label:"";--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4H4v16h16V10m-9 3L21 3M15 3h6v6M7 16h6'/%3E%3C/svg%3E")
+}
+:is(#shell,#pop) :is(button[data-act="samples"],button[data-act="tab:12"]):not(:has(svg)){
+ --glyph-label:"";--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M16.5 8.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z'/%3E%3C/svg%3E")
+}
+:is(#shell,#pop) :is(button[data-act="topics"]):not(:has(svg)){
+ --glyph-label:"";--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'/%3E%3C/svg%3E")
+}
+:is(#shell,#pop) :is(button[data-act="upload"]):not(:has(svg)){
+ --glyph-label:"";--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 15v5h18v-5M12 15V3m-5 5 5-5 5 5'/%3E%3C/svg%3E")
+}
+:is(#shell,#pop) :is(button[data-act^="rulesAt:"]):not(:has(svg)){
+ --glyph-label:"";--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h6m4 0h8M3 12h10m4 0h4M3 18h3m4 0h11M9 4v4m8 2v4M7 16v4'/%3E%3C/svg%3E")
+}
+:is(#shell,#pop) :is(button[data-act^="traceFound:"]):not(:has(svg)){
+ --glyph-label:"";--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM16 19a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0ZM8 5h8a3.5 3.5 0 0 1 0 7H8a3.5 3.5 0 0 0 0 7h8'/%3E%3C/svg%3E")
+}
+:is(#shell,#pop) :is(button[data-act="guest"],button[data-act="localDesk"]):not(:has(svg)){
+ --glyph-label:"";--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4h18v12H3zM7 20h10m-5-4v4M7 10h2l2-3 2 6 2-3h2'/%3E%3C/svg%3E")
+}
+:is(#shell,#pop) :is(button[data-act="noticeQueue"]):not(:has(svg)){
+ --glyph-label:"";--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8V4h4m8 0h4v4M4 16v4h4m8 0h4v-4M12 8v5m0 3v.1'/%3E%3C/svg%3E")
+}
+:is(#shell,#pop) :is(button[data-act="streetFind"],#find .actions button.primary,button[data-act="review:1"],button[data-act="decide:1"],button[data-act^="event:"],button[data-act="review:2"],button[data-act="decide:2"],button[data-act="review:3"],button[data-act="decide:3"],button[data-act="assignSave"],button[data-act="review:0"],button[data-act="decide:0"],button[data-act="streetClear"],button[data-act="reset"],button[data-act="resetDay"],button[data-act="resetDemo"],button[data-act^="source:"],button[data-act^="inspect:"],button[data-act^="caseReport:"],.deskReport button[data-act="tab:11"],button[data-act="backDaily"],button[data-act="streetExport"],button[data-act="export"],button[data-act^="save:"],button[data-act^="assign:"],button[data-act="streetCrowd"],button[data-act^="send:"],button[data-act="samples"],button[data-act="tab:12"],button[data-act="topics"],button[data-act="upload"],button[data-act^="rulesAt:"],button[data-act^="traceFound:"],button[data-act="guest"],button[data-act="localDesk"],button[data-act="noticeQueue"]):not(:has(svg))::before{
+ content:var(--glyph-label);background-color:var(--symbol,#0862b6);
+ width:var(--glyph-size,19px);height:var(--glyph-size,19px);flex:none;
+ -webkit-mask:var(--glyph) center/contain no-repeat;mask:var(--glyph) center/contain no-repeat
+}
+:is(#shell,#pop) button.tiny{--glyph-size:16px}
+#shell .pagebar .actions button[data-act="streetFind"],
+#shell #case button:is([data-act="review:1"],[data-act="review:3"]),
+#shell #find .actions button.primary,#shell .pagebar .actions button[data-act="export"]{
+ min-height:44px;font-size:15px;letter-spacing:.045em;font-weight:700;--glyph-size:22px;gap:10px;padding:8px 16px 8px 12px
+}
+#shell button:is([data-act="streetFind"],[data-act="review:1"],[data-act="review:3"],[data-act="export"]),
+#shell #find .actions button.primary{--key-rule:""}
+#shell button:is([data-act="streetFind"],[data-act="review:1"],[data-act="review:3"],[data-act="export"])::before,
+#shell #find .actions button.primary::before{order:-2}
+#shell button:is([data-act="streetFind"],[data-act="review:1"],[data-act="review:3"],[data-act="export"])::after,
+#shell #find .actions button.primary::after{content:var(--key-rule);order:-1;flex:none;width:1px;height:20px;background:var(--rule)}
+#shell .pagebar:has(#searchInput)>.actions{align-items:stretch}
+#shell .pagebar .actions button.openHub15 svg{width:20px;height:20px}
+#shell #case>.actions:has(button[data-act^="review:"]){align-items:stretch;gap:8px}
+#shell #case>.actions:has(button[data-act^="review:"]) button{flex:1 1 auto;padding-inline:8px;min-height:44px}
+#shell #case>.actions:has(button[data-act^="review:"]) button.primary{flex-grow:1.55}
+#shell #queue .tabs{gap:4px;flex-wrap:wrap}
+#shell #queue .tabs button,#shell .scope15 .switch15 button{
+ border:1px solid #c8d8e9;min-height:37px;padding:7px 8px;line-height:1.32;
+ background:#f5f8fc;color:#365777;border-radius:6px;max-width:100%;white-space:normal;overflow-wrap:anywhere;font-weight:500;
+ transition:background-color .15s,transform .12s
+}
+#shell #queue .tabs button.on,#shell .scope15 .switch15 button.current{
+ color:#064e98;background:#e6f3ff;border-color:#629fd8;font-weight:700;
+ box-shadow:inset 0 -3px #1268bc
+}
+#shell .scope15 .switch15 button.current b{color:#064e98}
+#shell .pagebar{flex-wrap:wrap}
+#shell .pagebar :is(.actions,.row){max-width:100%;min-width:0}
+#shell .pagebar>.actions{flex-wrap:wrap}
+#shell .deskReport{row-gap:9px;column-gap:12px}
+#shell .deskReport .actions{flex-wrap:wrap;flex:1 0 100%;justify-content:space-between}
+#shell .deskReport .actions button{flex:1 1 auto}
+#shell .pagebar button[data-act="resetDemo"]{font-weight:500}
+@media (hover:hover) and (pointer:fine){
+ :is(#shell,#pop) :is(.pagebar>.actions,.deskReport,.deskQuick,#case>.actions,.task15,#find .actions,.ndBand,.tools15,#entry,#queue .tabs,.switch15) button:enabled:hover,
+ :is(#shell,#pop) button:is([data-act^="send:"],[data-act^="decide:"],[data-act="assignSave"],[data-act="restart"],[data-act="wipe"],[data-act^="event:"],[data-act^="traceFound:"],[data-act^="save:"],[data-act="guest"],[data-act="localDesk"]):enabled:hover{
+  filter:brightness(.955) saturate(1.13);transform:translateY(-1px);border-color:var(--edge,#5386be)
+ }
+}
+:is(#shell,#pop) :is(.pagebar>.actions,.deskReport,.deskQuick,#case>.actions,.task15,#find .actions,.ndBand,.tools15,#entry,#queue .tabs,.switch15) button:enabled:active,
+:is(#shell,#pop) button:is([data-act^="send:"],[data-act^="decide:"],[data-act="assignSave"],[data-act="restart"],[data-act="wipe"],[data-act^="event:"],[data-act^="traceFound:"],[data-act^="save:"],[data-act="guest"],[data-act="localDesk"]):enabled:active{
+ transform:translateY(1px);filter:brightness(.91);box-shadow:inset 0 2px 3px #00376b36
+}
+:is(#shell,#pop) button:focus-visible{outline:3px solid #e29a1b;outline-offset:3px}
+:is(#shell,#pop) button:is(:disabled,[aria-disabled="true"]){
+ --symbol:#778495!important;color:#667587!important;background:#edf1f6!important;border-color:#cdd7e3!important;box-shadow:none!important;
+ cursor:not-allowed!important;opacity:1;transform:none!important;filter:none!important
+}
+@media (max-width:860px),(pointer:coarse){
+ #shell .pagebar>.actions button,#shell #case>.actions button,#shell .deskReport button.tiny,#shell .deskQuick button.tiny,
+ #shell .task15 button.tiny,#shell .tools15 button,#shell #find .actions button,#shell .ndBand button,#shell .scope15 .switch15 button,
+ #shell button:is([data-act^="send:"],[data-act^="traceFound:"],[data-act^="save:"],[data-act="localDesk"]),#shell #queue .tabs button,#pop button.primary{
+  min-height:44px;font-size:13px;padding:7px 9px;gap:5px
+ }
+ #shell .pagebar:has(#searchInput)>.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:7px}
+ #shell .pagebar:has(#searchInput)>.actions button:only-child{grid-column:span 2}
+ #shell .pagebar:has(#searchInput)>.actions:has([data-act="resetDemo"]) button[data-act="streetFind"]{grid-column:span 2}
+ #shell .pagebar>.actions button[data-act="streetFind"],#shell #case button:is([data-act="review:1"],[data-act="review:3"]){font-size:14px;gap:7px;padding:7px 8px;--glyph-size:20px}
+ #shell .pagebar>.actions button:is([data-act="export"],.openHub15){font-size:13px;padding:7px 8px}
+ #shell .scope15 .switch15 button{padding-inline:3px}
+ #shell #queue .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #shell #queue .tabs button{padding:5px 1px;font-size:13px;min-width:0}
+ #shell :is(#case>.actions,.pagebar>.actions,.deskReport,.deskQuick,.task15,#find .actions,.ndBand,.tools15) button.tiny{min-height:44px}
+ #shell .pagebar .goBack{min-height:44px;min-width:44px}
+ #shell .pagebar>.actions button,#shell #case button[data-act^="review:"],#shell #find .actions button{min-height:44px}
+ #shell .ndBand button{padding-inline:8px;flex-shrink:0}
+}
+@media (max-width:365px){
+ #shell #case>.actions:has(button[data-act^="review:"]){gap:5px}
+ #shell #case>.actions:has(button[data-act^="review:"]) button{font-size:13px;padding:7px 6px;gap:4px;--glyph-size:17px}
+ #shell #case button[data-act^="review:"]::after{display:none}
+ #shell #case>.actions:has([data-act^="rulesAt:"]) button{font-size:12px;padding:6px;gap:4px}
+ #shell .deskQuick .actions button.tiny,#shell .ndBand button{font-size:12px;padding:6px}
+ #shell .ndBand button:before{display:none}
+ #shell button:is([data-act^="send:"],[data-act^="traceFound:"],[data-act^="save:"]){font-size:12px;padding:6px;--glyph-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+ :is(#shell,#pop) button{transition:none!important}
+ :is(#shell,#pop) :is(.pagebar>.actions,.deskReport,.deskQuick,#case>.actions,.task15,#find .actions,.ndBand,.tools15,#entry,#queue .tabs,.switch15) button,
+ :is(#shell,#pop) button:is([data-act^="send:"],[data-act^="decide:"],[data-act="assignSave"],[data-act="restart"],[data-act="wipe"],[data-act^="event:"],[data-act^="traceFound:"],[data-act^="save:"],[data-act="guest"],[data-act="localDesk"]){transform:none!important}
+}

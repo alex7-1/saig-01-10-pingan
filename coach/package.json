@@ -1,0 +1,9 @@
+{
+  "name": "street-practice-coach",
+  "private": true,
+  "version": "2.0.0",
+  "description": "平安街区演练复盘：本机页面，文字由 Claude Opus 5.5 生成",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=24" },
+  "dependencies": { "@anthropic-ai/sdk": "1.23.0" }
+}

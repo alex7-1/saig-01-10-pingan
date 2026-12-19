@@ -1,0 +1,18 @@
+.check01{display:grid;gap:8px}.inspectLine,.editCount,.total01{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;font-size:14px}
+.unclear01{color:#982f11;font-size:14px}.check01 .clear01{background:#eef5ff;color:#0c5383;border-color:#2f74ac}.check01 .clear01 button{color:#0c5383}
+.inspectLine{border-left:3px solid #b57a15;border-radius:4px;background:#fff7e8;color:#774009;padding:3px 9px}.inspectLine button{border:0;background:none;font-size:13px;min-height:32px;padding:3px 0;color:#83440a}
+.duo01{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.duo01 button{display:flex;align-items:center;justify-content:center;gap:5px;font-size:15px;padding:7px 4px;min-height:40px}
+.edits01,.sub01,#spotInfo{font-size:13px;line-height:1.45;color:#3c5677;overflow-wrap:anywhere}.edits01{color:#603890}
+#pop.revise01{width:min(690px,96vw);padding:16px;max-height:94dvh;overflow:auto;overscroll-behavior:contain}
+#pop.revise01>.stack,.fix01{display:grid;gap:9px;min-width:0}.fix01>*{min-width:0}.revise01 .editCount{color:#294b6e}.editCount b,.total01 b{color:#074a98;font-size:17px}
+#pop.revise01 canvas{display:block;max-height:45dvh;max-width:100%;width:auto;height:auto;justify-self:center;background:#e7eef6;border-radius:7px;touch-action:manipulation;cursor:crosshair}
+#pop.revise01 .guide01{max-height:37dvh;cursor:default}
+#pop.revise01 .line01{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+#pop.revise01 .line01 button,.candidates01 button{font-size:13px;min-height:35px;flex:1 0 auto;padding:5px 7px}
+#editTip{margin:0;font-size:14px;color:#355779}
+.candidates01{display:flex;overflow:auto;gap:6px;max-width:100%;padding:2px}
+.candidates01 button{color:#894509;background:#fff7ea;border:1px solid #f1c380}
+.candidates01 .picked01{color:white;background:#66399b;border-color:#66399b}
+.total01{padding:7px 8px;background:#eef6ff;border-radius:6px}
+#pop.revise01 button:disabled{opacity:.48;cursor:default}
+@media(max-width:520px){#pop.revise01{padding:12px}#pop.revise01 h2{font-size:18px}#pop.revise01 canvas{max-height:39dvh}#pop.revise01 .line01 button{padding:4px 5px}#pop.revise01 .fail:empty{display:none}.total01 span{font-size:12px}}

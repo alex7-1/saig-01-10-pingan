@@ -1,0 +1,31 @@
+/* 明暗模式手工调整：接在自动生成的暗色规则之后（见 make-dark.cjs） */
+html[data-theme=light]{color-scheme:light}
+html[data-theme=dark]{color-scheme:dark;background:#0e1520}
+
+/* 亮色：原灰色小字对比度 3.9～4.4，略加深到 4.5:1 以上，样子不变 */
+html[data-theme=light] body{--muted:#55697f}
+html[data-theme=light] .footnote{color:#55697f}
+html[data-theme=light] .ndFootnote{color:#55697f}
+html[data-theme=light] .places .cam em{color:#5b7586}
+html[data-theme=light] .map .pin.on b{background:#c0501f}
+
+/* 暗色：页面底色比卡片更深，卡片才看得出层次 */
+html[data-theme=dark] body{background:#0e1520}
+/* 弹窗和卡片同色（不用浏览器默认的纯黑灰） */
+html[data-theme=dark] dialog{background:#18212e;color:#c6d8ea}
+/* 街区地图插画：整体反相成深色街道，点位按钮是网页元素不受影响 */
+html[data-theme=dark] .map>svg{filter:invert(.9) hue-rotate(180deg) saturate(.75) brightness(.92)}
+/* 人数趋势图（透明底的画布）：反相后线条和刻度在深色底上看得清 */
+html[data-theme=dark] canvas.chart{filter:invert(1) hue-rotate(180deg) brightness(1.05)}
+/* 人数变化小图 */
+html[data-theme=dark] .curveWork15 polygon{fill:#173a5e}
+html[data-theme=dark] .curveWork15 polyline{stroke:#6db6f5}
+html[data-theme=dark] .curveWork15 circle{fill:#9ccfff}
+
+/* 页头切换按钮：沿用页头按钮的样子；登录页没有 .mast，单独补上 */
+.modeBtn{gap:5px}
+.modeBtn svg{flex:none}
+.welcomeTop .mastRight{gap:10px}
+.welcome .modeBtn{position:relative;color:white;border:1px solid #ffffff80;background:#00488573;padding:7px 11px;font-size:13px}
+.welcome .modeBtn:hover{background:#084083;color:white}
+@media(max-width:640px){.mast .modeBtn{padding:7px 8px}}
